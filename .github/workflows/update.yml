@@ -1,0 +1,60 @@
+name: Refresh checked IPTV playlists
+
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC: every six hours, away from the busiest top-of-hour window.
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update.yml"
+      - "scripts/**"
+      - "tests/**"
+      - "sources.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ny-iptv-playlist-main
+  cancel-in-progress: false
+
+jobs:
+  verify-and-commit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Test parser and scanner guards offline
+        run: python3 -m unittest discover -s tests -v
+      - name: Check sources, HLS manifests and segment headers
+        run: |
+          set -o pipefail
+          if python3 scripts/build_playlist.py | tee /tmp/ny-iptv-report.json; then
+            python3 - <<'PY'
+          import json, os
+          r = json.load(open("report.json", encoding="utf-8"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## Проверка IPTV\n\n")
+              f.write(f"Каналов: {r['playlist_channels']}; ссылок: {r['playlist_entries']}; проверка UTC: {r['checked_utc']}.\n")
+              f.write("Проверены HLS-метаданные и HTTP HEAD сегмента, не воспроизведение.\n")
+          PY
+          else
+            echo 'Проверка не прошла: прежние опубликованные файлы не изменены.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Commit verified playlists together
+        run: |
+          set -e
+          git add -- newyear_ru.m3u8 newyear_ru_vpn.m3u8 report.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh verified IPTV playlists"
+          # Never force or overwrite edits made while a probe was running.
+          git push origin HEAD:main
