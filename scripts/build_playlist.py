@@ -61,6 +61,7 @@ MAJOR = (
     ("Смотрим: Праздник", {"smotrim100prazdnik.ru"}, {"смотрим 100% праздник", "smotrim 100% prazdnik"}),
 )
 MAJOR_PRIORITY = {row[0]: i for i, row in enumerate(MAJOR)}
+DISPLAY_NAMES = {"smotrim 100% fakty":"Смотрим: 100% Факты","moskva. doveriye":"Москва. Доверие","rtr-planeta us":"РТР-Планета (США)","s1":"С1"}
 ATTR = re.compile(r'([\w-]+)\s*=\s*"([^"]*)"')
 BAD_TEXT = re.compile(r"[\x00-\x08\x0a-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ufffd]")
 SENSITIVE = re.compile(r"(?i)^(?:t|token|access[-_]?token|auth(?:key|token)?|key|apikey|api_key|license|sig|signature|secret|password|pass|username|user|session|sid|jwt|hdnts|hdnea|expires?|policy|cookie|hmac|ticket|code|x-amz-.+|x-goog-.+)$")
@@ -336,7 +337,7 @@ def parse_m3u(body: bytes, source: str):
                         # No embedded referer/cookie directives are copied.
                         major = main_name(tvg, title)
                         yield Candidate(
-                            line, major or title, tvg, logo,
+                            line, major or DISPLAY_NAMES.get(normalized_name(title), title), tvg, logo,
                             category(attrs.get("group-title", ""), raw_name, major),
                             (source,), major, int(height[1]) if height else 0,
                             bool(GEO_HINT.search(raw_name)),

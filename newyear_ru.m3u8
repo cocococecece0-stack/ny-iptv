@@ -1,0 +1,11 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="https://ngrch.github.io/iptv/logos/kinozal-100-procent-lyubov.png" group-title="Кино и сериалы",100% Любовь
+https://stream.smotrim.ru/hls3/fasttv01/playlist_1.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Fakty.ru@SD" tvg-logo="https://i.imgur.com/dB3cJzO.png" group-title="Новости и документальное",Смотрим: 100% Факты
+https://stream.smotrim.ru/hls2/fasttv06/playlist_3.m3u8
+#EXTINF:-1 tvg-id="MoskvaDoveriye.ru@SD" tvg-logo="https://i.imgur.com/QDqDQzt.png" group-title="Остальное",Москва. Доверие
+https://stream.smotrim.ru/hls2/doverie/playlist_3.m3u8
+#EXTINF:-1 group-title="Остальное",РТР-Планета (США)
+https://stream.smotrim.ru/hls2/planeta_rtr_usa/playlist_4.m3u8
+#EXTINF:-1 tvg-id="S1.ru@SD" tvg-logo="https://i.imgur.com/chNBF5t.png" group-title="Остальное",С1
+https://sitv.ru/hls/stv.m3u8
