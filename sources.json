@@ -23,6 +23,22 @@
     {
       "name": "denxvofficial/IPTV",
       "url": "https://raw.githubusercontent.com/denxvofficial/IPTV/main/iptv-top.m3u"
+    },
+    {
+      "name": "DenisMF/iptv (каталог кандидатов)",
+      "url": "https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u"
+    },
+    {
+      "name": "Dimonovich/TV (каталог кандидатов)",
+      "url": "https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV"
+    },
+    {
+      "name": "jekalich/smtk (каталог кандидатов)",
+      "url": "https://jekalich.github.io/smtk/tv.smtk.m3u"
+    },
+    {
+      "name": "smart-iptv.ru (каталог кандидатов)",
+      "url": "https://smart-iptv.ru/russia.m3u"
     }
   ],
   "stream_rules": [
@@ -178,6 +194,49 @@
       ],
       "path": "/vgtrksmotrim/smotrim-live-07.smil/",
       "evidence": "https://smotrim.ru/live"
+    },
+    {
+      "hosts": [
+        "air.tvk6.ru"
+      ],
+      "path": "/tvk24/tracks-v2a1/mono.m3u8",
+      "evidence": "https://www.tvk6.ru/"
+    },
+    {
+      "hosts": [
+        "tvrlive.susu.ru"
+      ],
+      "path": "/1800k/playlist.m3u8",
+      "evidence": "https://www.susu.ru"
+    },
+    {
+      "hosts": [
+        "wz-kt.ktk.kz"
+      ],
+      "path": "/ktklive/smil:ktk-live.smil/playlist.m3u8",
+      "evidence": "https://www.ktk.kz/ru/about/channel/"
+    },
+    {
+      "hosts": [
+        "online.video.rbc.ru"
+      ],
+      "path": "/online2/rbctv_1080p/index.m3u8",
+      "evidence": "https://tv.rbc.ru/live/",
+      "allow_http": true
+    },
+    {
+      "hosts": [
+        "online-video.rbc.ru"
+      ],
+      "path": "/online/rbctv",
+      "evidence": "https://tv.rbc.ru/live/"
+    },
+    {
+      "hosts": [
+        "cdn.ntv.ru"
+      ],
+      "path": "/ntv-msk_hd/",
+      "evidence": "https://www.ntv.ru/air/"
     }
   ],
   "epg": {
