@@ -64,8 +64,9 @@ MAJOR_PRIORITY = {row[0]: i for i, row in enumerate(MAJOR)}
 DISPLAY_NAMES = {"smotrim 100% fakty":"Смотрим: 100% Факты","moskva. doveriye":"Москва. Доверие","rtr-planeta us":"РТР-Планета (США)","s1":"С1"}
 ATTR = re.compile(r'([\w-]+)\s*=\s*"([^"]*)"')
 BAD_TEXT = re.compile(r"[\x00-\x08\x0a-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ufffd]")
-SENSITIVE = re.compile(r"(?i)^(?:t|token|access[-_]?token|auth(?:key|token)?|key|apikey|api_key|license|sig|signature|secret|password|pass|username|user|session|sid|jwt|hdnts|hdnea|expires?|policy|cookie|hmac|ticket|code|x-amz-.+|x-goog-.+)$")
+SENSITIVE = re.compile(r"(?i)^(?:t|token|access[-_]?token|auth(?:key|token)?|key|apikey|api_key|license|sig|sign|signature|rlkey|access[-_]?key|secret|password|pass|username|user|session|sid|jwt|hdnts|hdnea|expires?|policy|cookie|hmac|ticket|code|x-amz-.+|x-goog-.+)$")
 DENIED_NAME = re.compile(r"(?iu)\b(?:test|тест\w*|demo|демо|заглушка|adult|xxx|эротика|порно|radio|радио)\b")
+UNSAFE_SOURCE_TAG = re.compile(r"(?iu)(?<!\w)(?:vpn|proxy|прокси|по\s+подписке|платн(?:ый|ая|ые))(?!\w)")
 STRIP_NAME = re.compile(r"(?i)\s*(?:\((?:(?:\d{3,4}p)(?:\s+\d+fps)?|HD|SD|FHD|UHD)\)|\[(?:geo[- ]blocked|not 24/7|offline|4k|hd|sd)\]|\s+(?:FHD|UHD|HD|SD))\s*$")
 GEO_HINT = re.compile(r"(?i)(?:geo[- ]?(?:block|restrict|deni)|not (?:available|allowed) (?:in|from) (?:your|this) (?:location|country|region)|blocked in your (?:region|country)|недоступн\w* в (?:ваш\w*|этом) (?:регион\w*|стран\w*))")
 ALLOWED_M3U_TYPES = {
@@ -328,7 +329,9 @@ def parse_m3u(body: bytes, source: str):
                 title = text_field(name)
                 tvg = attrs.get("tvg-id", "").strip()
                 logo = attrs.get("tvg-logo", "").strip()
-                if title and not BAD_TEXT.search(raw_name + tvg + logo + line) and not DENIED_NAME.search(title):
+                if (title and not BAD_TEXT.search(raw_name + tvg + logo + line)
+                        and not DENIED_NAME.search(title)
+                        and not UNSAFE_SOURCE_TAG.search(raw_name + " " + attrs.get("group-title", ""))):
                     try:
                         url_parts(line)
                     except Rejected:
@@ -405,14 +408,19 @@ def collect(source: list[Candidate]) -> dict[str, Candidate]:
 
 def match_rule(c: Candidate, rules: list[dict]):
     u = url_parts(c.url)
-    unsafe = {k.lower() for k, _ in parse_qsl(u.query, keep_blank_values=True) if SENSITIVE.match(k)}
-    if re.search(r"(?i)(?:^|[/;])(?:token|secret|password|auth|sig|key)=", unquote(u.path)):
+    query = parse_qsl(u.query, keep_blank_values=True)
+    if any(SENSITIVE.match(k) for k, _ in query):
+        return None
+    query_keys = {k.lower() for k, _ in query}
+    if any(not re.fullmatch(r"[A-Za-z0-9._,:+-]{1,64}", value) for _, value in query):
+        return None
+    if re.search(r"(?i)(?:^|[/;])(?:token|secret|password|auth|sig|sign|signature|rlkey|key)=", unquote(u.path)):
         return None
     if not u.path.lower().endswith((".m3u8", ".m3u")):
         return None
     for rule in rules:
         if host_matches(u.hostname, rule["hosts"]) and not (u.scheme == "http" and not rule.get("allow_http", False)):
-            if unsafe.difference(rule.get("public_query", [])):
+            if query_keys.difference(rule.get("public_query", [])):
                 continue
             if rule.get("path", "/") and not u.path.startswith(rule.get("path", "/")):
                 continue
@@ -696,6 +704,12 @@ def coverage_errors(previous, summary):
     return errors
 
 
+def blocking_source_failures(conf, source_rows):
+    """The baseline catalogs are required; supplemental discovery inputs can fail."""
+    optional = {row.get("name") for row in conf["sources"] if row.get("optional", False)}
+    return [row["source"] for row in source_rows if row["status"] != "ok" and row["source"] not in optional]
+
+
 def run(conf, out, timeout, workers, fresh_only=False, system_proxy=False):
     transport = Transport(timeout, system_proxy=system_proxy)
     combined = []
@@ -704,7 +718,10 @@ def run(conf, out, timeout, workers, fresh_only=False, system_proxy=False):
         for status, rows in pool.map(lambda row: read_source(row, transport), conf["sources"]):
             source_rows.append(status)
             combined.extend(rows)
-    failed = [row["source"] for row in source_rows if row["status"] != "ok"]
+    optional_names = {row.get("name") for row in conf["sources"] if row.get("optional", False)}
+    for row in source_rows:
+        row["optional"] = row["source"] in optional_names
+    failed = blocking_source_failures(conf, source_rows)
     candidates = collect(combined)
     reviewed = [(c, r) for c in candidates.values() if (r := match_rule(c, conf["stream_rules"]))]
     results = []

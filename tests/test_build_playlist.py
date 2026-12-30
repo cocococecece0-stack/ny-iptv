@@ -104,6 +104,23 @@ class PlaylistTests(unittest.TestCase):
         self.assertIsNone(p.match_rule(p.Candidate("https://live.example/a.m3u8?authToken=abc", "ТВ"), rules))
         self.assertIsNone(p.match_rule(p.Candidate("https://evil.example/a.m3u8", "ТВ"), rules))
 
+    def test_optional_discovery_does_not_block_baseline(self):
+        conf = {"sources": [{"name": "stable"}, {"name": "extra", "optional": True}]}
+        rows = [{"source": "stable", "status": "ok"}, {"source": "extra", "status": "timeout"}]
+        self.assertEqual(p.blocking_source_failures(conf, rows), [])
+        rows[0]["status"] = "timeout"
+        self.assertEqual(p.blocking_source_failures(conf, rows), ["stable"])
+
+    def test_reviewed_query_and_explicit_restriction_guards(self):
+        base = "https://live.example/one.m3u8"
+        rule = {"hosts": ["live.example"], "public_query": ["filter.tracks"]}
+        for suffix in ("?sign=public-looking", "?rlkey=abc", "?access_key=abc", "?unknown=abc", "?filter.tracks=https%3A%2F%2Felsewhere.example"):
+            self.assertIsNone(p.match_rule(p.Candidate(base + suffix, "ТВ"), [rule]), suffix)
+        self.assertEqual(p.match_rule(p.Candidate(base + "?filter.tracks=v5a1", "ТВ"), [rule]), rule)
+        payload = '#EXTM3U\n#EXTINF:-1 group-title="Раздел VPN",TV\nhttps://live.example/one.m3u8\n#EXTINF:-1 group-title="Новости",TV\nhttps://live.example/two.m3u8\n'
+        rows = list(p.parse_m3u(payload.encode(), "fixture"))
+        self.assertEqual([candidate.url for candidate in rows], ["https://live.example/two.m3u8"])
+
     def test_mapping_requires_current_programme(self):
         u = "https://epg.example/guide.xml.gz"
         c = p.Candidate("https://video.example/one.m3u8", "НТВ", "NTV.ru", major="НТВ")

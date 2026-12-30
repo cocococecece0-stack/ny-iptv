@@ -26,19 +26,23 @@
     },
     {
       "name": "DenisMF/iptv (каталог кандидатов)",
-      "url": "https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u"
+      "url": "https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u",
+      "optional": true
     },
     {
       "name": "Dimonovich/TV (каталог кандидатов)",
-      "url": "https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV"
+      "url": "https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV",
+      "optional": true
     },
     {
       "name": "jekalich/smtk (каталог кандидатов)",
-      "url": "https://jekalich.github.io/smtk/tv.smtk.m3u"
+      "url": "https://jekalich.github.io/smtk/tv.smtk.m3u",
+      "optional": true
     },
     {
       "name": "smart-iptv.ru (каталог кандидатов)",
-      "url": "https://smart-iptv.ru/russia.m3u"
+      "url": "https://smart-iptv.ru/russia.m3u",
+      "optional": true
     }
   ],
   "stream_rules": [
@@ -64,7 +68,10 @@
         "cdn-dvr.ntv.ru"
       ],
       "path": "/ntv0",
-      "evidence": "https://www.ntv.ru/air/"
+      "evidence": "https://www.ntv.ru/air/",
+      "public_query": [
+        "filter.tracks"
+      ]
     },
     {
       "hosts": [
@@ -236,7 +243,18 @@
         "cdn.ntv.ru"
       ],
       "path": "/ntv-msk_hd/",
-      "evidence": "https://www.ntv.ru/air/"
+      "evidence": "https://www.ntv.ru/air/",
+      "public_query": [
+        "filter.tracks"
+      ]
+    },
+    {
+      "hosts": [
+        "hls-shansontv.cdnvideo.ru"
+      ],
+      "path": "/shansontv/shansontv-sd.smil/",
+      "evidence": "https://shanson.tv/",
+      "player_evidence": "https://playercdn.cdnvideo.ru/aloha/players/shansontv_sd_player.html"
     }
   ],
   "epg": {
