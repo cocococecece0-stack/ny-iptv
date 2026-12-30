@@ -1,0 +1,13 @@
+#EXTM3U
+#EXTINF:-1 group-title="Новогоднее и главные",Россия 1 [HLS проверен]
+https://live.smotrim.ru/vgtrk/0/russia1-hd/1080p.m3u8
+#EXTINF:-1 group-title="Новогоднее и главные",Звезда [HLS проверен]
+https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist_hdhigh.m3u8
+#EXTINF:-1 tvg-id="S1.ru@SD" group-title="Новости и документальное",С1 [Проверено на устройстве]
+https://sitv.ru/hls/stv.m3u8
+#EXTINF:-1 group-title="Новости и документальное",Сургут 86 [HLS проверен]
+https://sitv.ru/hls/s86512.m3u8
+#EXTINF:-1 group-title="Новости и документальное",БСТ Братск [HLS проверен]
+https://bst.bratsk.ru/hls/bst2/sd/stream.m3u8
+#EXTINF:-1 group-title="Новости и документальное",ЛенТВ24 [HLS проверен]
+https://stream.smotrim.ru/hls/lentv24/playlist_5.m3u8
