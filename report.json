@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-30T23:43:50Z",
+  "checked_utc": "2026-12-30T23:44:42Z",
   "validation": "manifest GET with child validation and media segment HEAD only; no media or keys downloaded",
   "sources": [
     {
@@ -88,10 +88,10 @@
     "DNS unavailable": 1,
     "access_denied": 6,
     "destination not allowlisted": 5,
-    "http_error": 4,
+    "http_error": 3,
     "live": 75,
     "network_error": 2,
-    "timeout": 2
+    "timeout": 3
   },
   "main_channels": {
     "Первый канал": {
@@ -208,5 +208,5 @@
     }
   },
   "published": true,
-  "last_successful_utc": "2026-12-30T23:43:50Z"
+  "last_successful_utc": "2026-12-30T23:44:42Z"
 }
