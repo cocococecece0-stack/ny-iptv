@@ -1,0 +1,195 @@
+{
+  "sources": [
+    {
+      "name": "iptv-org / Русский",
+      "url": "https://iptv-org.github.io/iptv/languages/rus.m3u"
+    },
+    {
+      "name": "iptv-org / Россия",
+      "url": "https://iptv-org.github.io/iptv/countries/ru.m3u"
+    },
+    {
+      "name": "ngrch/iptv",
+      "url": "https://ngrch.github.io/iptv/ru.m3u"
+    },
+    {
+      "name": "Free-TV/IPTV",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_russia.m3u8"
+    },
+    {
+      "name": "lewandos/free-iptv",
+      "url": "https://raw.githubusercontent.com/lewandos/free-iptv/main/russia.m3u8"
+    },
+    {
+      "name": "denxvofficial/IPTV",
+      "url": "https://raw.githubusercontent.com/denxvofficial/IPTV/main/iptv-top.m3u"
+    }
+  ],
+  "stream_rules": [
+    {
+      "hosts": [
+        "stream.smotrim.ru",
+        "live.smotrim.ru",
+        "live-gtrk.smotrim.ru"
+      ],
+      "path": "/",
+      "evidence": "https://smotrim.ru/live"
+    },
+    {
+      "hosts": [
+        "vgtrkregion-reg.cdnvideo.ru"
+      ],
+      "path": "/vgtrk/0/russia1-hd/",
+      "evidence": "https://smotrim.ru/channel/1"
+    },
+    {
+      "hosts": [
+        "cdn.ntv.ru",
+        "cdn-dvr.ntv.ru"
+      ],
+      "path": "/ntv0",
+      "evidence": "https://www.ntv.ru/air/"
+    },
+    {
+      "hosts": [
+        "tvchannelstream1.tvzvezda.ru"
+      ],
+      "path": "/cdn/tvzvezda/",
+      "evidence": "https://tvzvezda.ru/"
+    },
+    {
+      "hosts": [
+        "hls.mirtv.cdnvideo.ru"
+      ],
+      "path": "/",
+      "evidence": "https://mir24.tv/live"
+    },
+    {
+      "hosts": [
+        "live-mirbelogorya.cdnvideo.ru"
+      ],
+      "path": "/mirbelogorya/mirbelogorya1.sdp/",
+      "evidence": "https://mirbelogorya.ru/"
+    },
+    {
+      "hosts": [
+        "hls.shansontv.cdnvideo.ru",
+        "hls-shansontv.cdnvideo.ru"
+      ],
+      "path": "/shansontv/shansontv.sdp/",
+      "evidence": "https://shanson.tv/"
+    },
+    {
+      "hosts": [
+        "online-video.rbc.ru"
+      ],
+      "path": "/online2/rbctv",
+      "evidence": "https://tv.rbc.ru/live/"
+    },
+    {
+      "hosts": [
+        "online-video.rbc.ru"
+      ],
+      "path": "/spb/rbctv_spb",
+      "evidence": "https://tv.rbc.ru/live/"
+    },
+    {
+      "hosts": [
+        "streaming.astrakhan.ru"
+      ],
+      "path": "/astrakhanrulivehd/",
+      "evidence": "https://astrakhan.ru/"
+    },
+    {
+      "hosts": [
+        "streaming.astrakhan.ru"
+      ],
+      "path": "/astrakhanrusporthd/",
+      "evidence": "https://astrakhan.ru/"
+    },
+    {
+      "hosts": [
+        "sitv.ru"
+      ],
+      "path": "/hls/stv",
+      "evidence": "https://sitv.ru/"
+    },
+    {
+      "hosts": [
+        "sitv.ru"
+      ],
+      "path": "/hls/s86",
+      "evidence": "https://sitv.ru/"
+    },
+    {
+      "hosts": [
+        "bst.bratsk.ru"
+      ],
+      "path": "/hls/bst2/",
+      "evidence": "https://bst.bratsk.ru/",
+      "allow_http": true
+    },
+    {
+      "hosts": [
+        "live-saha.cdnvideo.ru"
+      ],
+      "path": "/saha2/yak24rtmp_live.smil/",
+      "evidence": "https://nvk-online.ru/"
+    },
+    {
+      "hosts": [
+        "live-vestinn.cdnvideo.ru"
+      ],
+      "path": "/vestinn/nn24",
+      "evidence": "https://vestinn.ru/"
+    },
+    {
+      "hosts": [
+        "hls-eniseytv.cdnvideo.ru"
+      ],
+      "path": "/eniseytv/stream1/",
+      "evidence": "https://www.enisey.tv/"
+    },
+    {
+      "hosts": [
+        "stream0.tv41.ru"
+      ],
+      "path": "/",
+      "evidence": "https://tv41.ru/",
+      "allow_http": true
+    },
+    {
+      "hosts": [
+        "live-vgtrksmotrim.cdnvideo.ru"
+      ],
+      "path": "/vgtrksmotrim/smotrim-live-01.smil/",
+      "evidence": "https://smotrim.ru/live"
+    },
+    {
+      "hosts": [
+        "live-vgtrksmotrim.cdnvideo.ru"
+      ],
+      "path": "/vgtrksmotrim/smotrim-live-02.smil/",
+      "evidence": "https://smotrim.ru/live"
+    },
+    {
+      "hosts": [
+        "live-vgtrksmotrim.cdnvideo.ru"
+      ],
+      "path": "/vgtrksmotrim/smotrim-live-07.smil/",
+      "evidence": "https://smotrim.ru/live"
+    }
+  ],
+  "epg": {
+    "url": "https://www.teleguide.info/download/new3/xmltv.xml.gz",
+    "ids_by_channel": {
+      "Первый канал": "1",
+      "Россия 1": "2",
+      "НТВ": "4",
+      "ТНТ": "101",
+      "РЕН ТВ": "103",
+      "СТС": "104",
+      "Пятница": "1671"
+    }
+  }
+}
