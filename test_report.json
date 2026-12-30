@@ -1,0 +1,487 @@
+{
+  "checked_utc": "2026-12-30T20:57:15Z",
+  "status": "manual device test only; playback unverified",
+  "sources": [
+    {
+      "source": "iptv-org / Русский",
+      "url": "https://iptv-org.github.io/iptv/languages/rus.m3u",
+      "entries": 363,
+      "status": "ok"
+    },
+    {
+      "source": "iptv-org / Россия",
+      "url": "https://iptv-org.github.io/iptv/countries/ru.m3u",
+      "entries": 264,
+      "status": "ok"
+    },
+    {
+      "source": "ngrch/iptv",
+      "url": "https://ngrch.github.io/iptv/ru.m3u",
+      "entries": 767,
+      "status": "ok"
+    },
+    {
+      "source": "Free-TV/IPTV",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_russia.m3u8",
+      "entries": 54,
+      "status": "ok"
+    },
+    {
+      "source": "lewandos/free-iptv",
+      "url": "https://raw.githubusercontent.com/lewandos/free-iptv/main/russia.m3u8",
+      "entries": 107,
+      "status": "ok"
+    },
+    {
+      "source": "denxvofficial/IPTV",
+      "url": "https://raw.githubusercontent.com/denxvofficial/IPTV/main/iptv-top.m3u",
+      "entries": 323,
+      "status": "ok"
+    }
+  ],
+  "source_entries": 1878,
+  "source_unique_urls": 1454,
+  "eligible_after_explicit_restriction_filters": 70,
+  "selected_channels": 38,
+  "selected_urls": 40,
+  "probe_result_counts": {
+    "manifest_only": 17,
+    "timeout": 50,
+    "http_404": 1,
+    "rejected": 2
+  },
+  "selected_probe_types": {
+    "timeout": 25,
+    "manifest_only": 15
+  },
+  "channels": [
+    {
+      "name": "Россия 1",
+      "state": "manifest_only",
+      "sources": [
+        "Free-TV/IPTV"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Россия 1",
+      "state": "timeout",
+      "sources": [
+        "lewandos/free-iptv"
+      ],
+      "domain": "cdnvideo.ru",
+      "reserve": 2
+    },
+    {
+      "name": "Звезда",
+      "state": "timeout",
+      "sources": [
+        "Free-TV/IPTV",
+        "lewandos/free-iptv"
+      ],
+      "domain": "tvzvezda.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Культура",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия",
+        "Free-TV/IPTV"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Смотрим: Праздник",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Россия 1 (+1 ч)",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Культура (+2 ч)",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Смотрим: Мелодрамы",
+      "state": "timeout",
+      "sources": [
+        "Free-TV/IPTV",
+        "lewandos/free-iptv"
+      ],
+      "domain": "cdnvideo.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Смотрим: Тайны",
+      "state": "timeout",
+      "sources": [
+        "Free-TV/IPTV",
+        "lewandos/free-iptv"
+      ],
+      "domain": "cdnvideo.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Смотрим: Честный детектив",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия",
+        "ngrch/iptv",
+        "Free-TV/IPTV",
+        "lewandos/free-iptv"
+      ],
+      "domain": "cdnvideo.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Горького",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Классика",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Любовь",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Мужское",
+      "state": "manifest_only",
+      "sources": [
+        "ngrch/iptv"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Сериал",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% К одному",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Ток-шоу",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Сургут 86",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "sitv.ru",
+      "reserve": 1
+    },
+    {
+      "name": "РБК Санкт-Петербург",
+      "state": "manifest_only",
+      "sources": [
+        "ngrch/iptv",
+        "lewandos/free-iptv"
+      ],
+      "domain": "rbc.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Якутия 24",
+      "state": "manifest_only",
+      "sources": [
+        "Free-TV/IPTV",
+        "lewandos/free-iptv"
+      ],
+      "domain": "cdnvideo.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Нижний Новгород 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Факты",
+      "state": "manifest_only",
+      "sources": [
+        "ngrch/iptv"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Арктика 24",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Москва 24",
+      "state": "timeout",
+      "sources": [
+        "ngrch/iptv"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Нижний Новгород 24",
+      "state": "timeout",
+      "sources": [
+        "ngrch/iptv"
+      ],
+      "domain": "cdnvideo.ru",
+      "reserve": 2
+    },
+    {
+      "name": "Россия 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Соловьёв Live",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "100% Детское",
+      "state": "manifest_only",
+      "sources": [
+        "ngrch/iptv"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Енисей",
+      "state": "manifest_only",
+      "sources": [
+        "ngrch/iptv",
+        "lewandos/free-iptv"
+      ],
+      "domain": "cdnvideo.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Астрахань.Ru ТВ",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "astrakhan.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Астрахань.Ru Спорт",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия",
+        "lewandos/free-iptv"
+      ],
+      "domain": "astrakhan.ru",
+      "reserve": 1
+    },
+    {
+      "name": "БСТ 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "bratsk.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Башкортостан 24",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Восток 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Запад 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Кавказ 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Самара 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Санкт-Петербург",
+      "state": "manifest_only",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Сибирь 24 (Красноярск)",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    },
+    {
+      "name": "Урал 24",
+      "state": "timeout",
+      "sources": [
+        "iptv-org / Русский",
+        "iptv-org / Россия"
+      ],
+      "domain": "smotrim.ru",
+      "reserve": 1
+    }
+  ],
+  "selected_broadcaster_domains": [
+    "astrakhan.ru",
+    "bratsk.ru",
+    "cdnvideo.ru",
+    "rbc.ru",
+    "sitv.ru",
+    "smotrim.ru",
+    "tvzvezda.ru"
+  ],
+  "excluded_manual_audit": [
+    {
+      "name": "Vesti FM",
+      "reason": "radio, ambiguous channel labeling or signature-bearing URL"
+    },
+    {
+      "name": "Moskva 24",
+      "reason": "radio, ambiguous channel labeling or signature-bearing URL"
+    },
+    {
+      "name": "Volgograd 24",
+      "reason": "radio, ambiguous channel labeling or signature-bearing URL"
+    },
+    {
+      "name": "Вести ФМ",
+      "reason": "radio, ambiguous channel labeling or signature-bearing URL"
+    }
+  ],
+  "manual_device_observation": {
+    "detail": "The separate five-stream main list was tested on one device; C1 played, four Smotrim streams did not. These five exact URLs are excluded from this test list."
+  }
+}
