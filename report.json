@@ -1,75 +1,111 @@
 {
-  "checked_utc": "2026-12-30T20:50:37Z",
+  "checked_utc": "2026-12-30T23:43:50Z",
   "validation": "manifest GET with child validation and media segment HEAD only; no media or keys downloaded",
   "sources": [
     {
       "source": "iptv-org / Русский",
       "url": "https://iptv-org.github.io/iptv/languages/rus.m3u",
       "entries": 363,
-      "status": "ok"
+      "status": "ok",
+      "optional": false
     },
     {
       "source": "iptv-org / Россия",
       "url": "https://iptv-org.github.io/iptv/countries/ru.m3u",
       "entries": 264,
-      "status": "ok"
+      "status": "ok",
+      "optional": false
     },
     {
       "source": "ngrch/iptv",
       "url": "https://ngrch.github.io/iptv/ru.m3u",
       "entries": 767,
-      "status": "ok"
+      "status": "ok",
+      "optional": false
     },
     {
       "source": "Free-TV/IPTV",
       "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_russia.m3u8",
       "entries": 54,
-      "status": "ok"
+      "status": "ok",
+      "optional": false
     },
     {
       "source": "lewandos/free-iptv",
       "url": "https://raw.githubusercontent.com/lewandos/free-iptv/main/russia.m3u8",
       "entries": 107,
-      "status": "ok"
+      "status": "ok",
+      "optional": false
     },
     {
       "source": "denxvofficial/IPTV",
       "url": "https://raw.githubusercontent.com/denxvofficial/IPTV/main/iptv-top.m3u",
       "entries": 323,
-      "status": "ok"
+      "status": "ok",
+      "optional": false
+    },
+    {
+      "source": "DenisMF/iptv (каталог кандидатов)",
+      "url": "https://raw.githubusercontent.com/DenisMF/iptv/main/iptvrch.m3u",
+      "entries": 878,
+      "status": "ok",
+      "optional": true
+    },
+    {
+      "source": "Dimonovich/TV (каталог кандидатов)",
+      "url": "https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/TV",
+      "entries": 390,
+      "status": "ok",
+      "optional": true
+    },
+    {
+      "source": "jekalich/smtk (каталог кандидатов)",
+      "url": "https://jekalich.github.io/smtk/tv.smtk.m3u",
+      "entries": 534,
+      "status": "ok",
+      "optional": true
+    },
+    {
+      "source": "smart-iptv.ru (каталог кандидатов)",
+      "url": "https://smart-iptv.ru/russia.m3u",
+      "entries": 96,
+      "status": "ok",
+      "optional": true
     }
   ],
-  "candidate_entries": 1878,
-  "candidate_unique_urls": 1454,
-  "candidate_unique_channels": 1059,
-  "authorized_candidates_probed": 80,
-  "live_urls_probed": 5,
-  "skipped_unreviewed_urls": 1374,
-  "playlist_channels": 5,
-  "playlist_entries": 5,
+  "candidate_entries": 3776,
+  "candidate_unique_urls": 3033,
+  "candidate_unique_channels": 1860,
+  "authorized_candidates_probed": 95,
+  "live_urls_probed": 75,
+  "skipped_unreviewed_urls": 2938,
+  "playlist_channels": 60,
+  "playlist_entries": 60,
   "regional_unverified_entries": 0,
   "epg": null,
   "epg_matched_channels": 0,
   "result_counts": {
-    "access_denied": 1,
-    "invalid_hls": 2,
-    "live": 5,
-    "timeout": 61,
-    "unverified_segment": 11
+    "DNS unavailable": 1,
+    "access_denied": 6,
+    "destination not allowlisted": 5,
+    "http_error": 4,
+    "live": 75,
+    "network_error": 2,
+    "timeout": 2
   },
   "main_channels": {
     "Первый канал": {
-      "candidates": 21,
+      "candidates": 27,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Россия 1": {
-      "candidates": 21,
-      "live_mirrors": 0,
+      "candidates": 26,
+      "live_mirrors": 1,
       "restriction_observations": []
     },
     "НТВ": {
-      "candidates": 29,
+      "candidates": 38,
       "live_mirrors": 0,
       "restriction_observations": [
         {
@@ -81,96 +117,96 @@
       ]
     },
     "ТНТ": {
-      "candidates": 16,
+      "candidates": 20,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "СТС": {
-      "candidates": 11,
+      "candidates": 15,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Пятница": {
-      "candidates": 5,
-      "live_mirrors": 0,
-      "restriction_observations": []
-    },
-    "РЕН ТВ": {
       "candidates": 10,
       "live_mirrors": 0,
       "restriction_observations": []
     },
+    "РЕН ТВ": {
+      "candidates": 15,
+      "live_mirrors": 0,
+      "restriction_observations": []
+    },
     "Пятый канал": {
-      "candidates": 1,
+      "candidates": 8,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "ТВ-3": {
-      "candidates": 2,
+      "candidates": 5,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "ТВЦ": {
-      "candidates": 4,
+      "candidates": 9,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Звезда": {
-      "candidates": 4,
-      "live_mirrors": 0,
+      "candidates": 9,
+      "live_mirrors": 1,
       "restriction_observations": []
     },
     "Домашний": {
-      "candidates": 4,
+      "candidates": 8,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Культура": {
-      "candidates": 5,
-      "live_mirrors": 0,
+      "candidates": 7,
+      "live_mirrors": 1,
       "restriction_observations": []
     },
     "Карусель": {
-      "candidates": 2,
+      "candidates": 4,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Мир": {
-      "candidates": 5,
+      "candidates": 10,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "ТНТ4": {
-      "candidates": 11,
+      "candidates": 15,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "СТС Love": {
-      "candidates": 6,
+      "candidates": 8,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Суббота": {
-      "candidates": 3,
+      "candidates": 6,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "ОТР": {
-      "candidates": 3,
+      "candidates": 7,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Солнце": {
-      "candidates": 2,
+      "candidates": 5,
       "live_mirrors": 0,
       "restriction_observations": []
     },
     "Смотрим: Праздник": {
-      "candidates": 1,
-      "live_mirrors": 0,
+      "candidates": 2,
+      "live_mirrors": 1,
       "restriction_observations": []
     }
   },
   "published": true,
-  "last_successful_utc": "2026-12-30T20:50:37Z"
+  "last_successful_utc": "2026-12-30T23:43:50Z"
 }
