@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-30T23:44:42Z",
+  "checked_utc": "2026-12-31T06:25:54Z",
   "validation": "manifest GET with child validation and media segment HEAD only; no media or keys downloaded",
   "sources": [
     {
@@ -77,21 +77,21 @@
   "candidate_unique_urls": 3033,
   "candidate_unique_channels": 1860,
   "authorized_candidates_probed": 95,
-  "live_urls_probed": 75,
+  "live_urls_probed": 76,
   "skipped_unreviewed_urls": 2938,
-  "playlist_channels": 60,
-  "playlist_entries": 60,
+  "playlist_channels": 61,
+  "playlist_entries": 61,
   "regional_unverified_entries": 0,
   "epg": null,
   "epg_matched_channels": 0,
   "result_counts": {
     "DNS unavailable": 1,
-    "access_denied": 6,
+    "access_denied": 5,
     "destination not allowlisted": 5,
-    "http_error": 3,
-    "live": 75,
+    "http_error": 4,
+    "live": 76,
     "network_error": 2,
-    "timeout": 3
+    "timeout": 2
   },
   "main_channels": {
     "Первый канал": {
@@ -208,5 +208,5 @@
     }
   },
   "published": true,
-  "last_successful_utc": "2026-12-30T23:44:42Z"
+  "last_successful_utc": "2026-12-31T06:25:54Z"
 }
