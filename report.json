@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-12-31T19:52:51Z",
+  "checked_utc": "2027-01-01T06:58:23Z",
   "validation": "manifest GET with child validation and media segment HEAD only; no media or keys downloaded",
   "sources": [
     {
@@ -208,5 +208,5 @@
     }
   },
   "published": true,
-  "last_successful_utc": "2026-12-31T19:52:51Z"
+  "last_successful_utc": "2027-01-01T06:58:23Z"
 }
