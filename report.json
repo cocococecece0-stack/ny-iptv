@@ -1,25 +1,25 @@
 {
-  "checked_utc": "2027-01-01T19:54:03Z",
+  "checked_utc": "2027-01-02T06:22:00Z",
   "validation": "manifest GET with child validation and media segment HEAD only; no media or keys downloaded",
   "sources": [
     {
       "source": "iptv-org / Русский",
       "url": "https://iptv-org.github.io/iptv/languages/rus.m3u",
-      "entries": 363,
+      "entries": 362,
       "status": "ok",
       "optional": false
     },
     {
       "source": "iptv-org / Россия",
       "url": "https://iptv-org.github.io/iptv/countries/ru.m3u",
-      "entries": 264,
+      "entries": 263,
       "status": "ok",
       "optional": false
     },
     {
       "source": "ngrch/iptv",
       "url": "https://ngrch.github.io/iptv/ru.m3u",
-      "entries": 767,
+      "entries": 809,
       "status": "ok",
       "optional": false
     },
@@ -73,14 +73,14 @@
       "optional": true
     }
   ],
-  "candidate_entries": 3776,
-  "candidate_unique_urls": 3033,
-  "candidate_unique_channels": 1860,
+  "candidate_entries": 3816,
+  "candidate_unique_urls": 3074,
+  "candidate_unique_channels": 1890,
   "authorized_candidates_probed": 95,
-  "live_urls_probed": 75,
-  "skipped_unreviewed_urls": 2938,
-  "playlist_channels": 60,
-  "playlist_entries": 60,
+  "live_urls_probed": 74,
+  "skipped_unreviewed_urls": 2979,
+  "playlist_channels": 59,
+  "playlist_entries": 59,
   "regional_unverified_entries": 0,
   "epg": null,
   "epg_matched_channels": 0,
@@ -89,7 +89,8 @@
     "access_denied": 6,
     "destination not allowlisted": 5,
     "http_error": 4,
-    "live": 75,
+    "invalid_hls": 1,
+    "live": 74,
     "network_error": 2,
     "timeout": 2
   },
@@ -117,7 +118,7 @@
       ]
     },
     "ТНТ": {
-      "candidates": 20,
+      "candidates": 21,
       "live_mirrors": 0,
       "restriction_observations": []
     },
@@ -167,7 +168,7 @@
       "restriction_observations": []
     },
     "Карусель": {
-      "candidates": 4,
+      "candidates": 5,
       "live_mirrors": 0,
       "restriction_observations": []
     },
@@ -208,5 +209,5 @@
     }
   },
   "published": true,
-  "last_successful_utc": "2027-01-01T19:54:03Z"
+  "last_successful_utc": "2027-01-02T06:22:00Z"
 }
